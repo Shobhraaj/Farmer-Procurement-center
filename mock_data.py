@@ -28,9 +28,23 @@ MOCK_CENTERS = [
         "location": "Khairagarh",
         "available": True,
     },
+    {
+            "center_name": "Pakhanjore Krishi Upaj Samiti",
+            "location": "Uttar-Bastar Kanker",
+            "available": True,
+    },
 ]
 
 MOCK_FARMERS = [
+    {
+        "farmer_code": "FRM-1013N1",
+        "name": "Shobhraaj Paul",
+        "aadhaar_ref": "AS-9084-0301",
+        "phone": "112553210",
+        "village": "Pakhanjore",
+        "acres": 1.5,
+        "bank_ref": "SBI-XXXX3010",
+    },
     {
         "farmer_code": "FRM-1001A1",
         "name": "Rameshwar Sahu",
@@ -145,6 +159,16 @@ MOCK_FARMERS = [
 def get_mock_tokens():
     return [
         {
+            "token_code": "TKN-202600",
+            "farmer_code": "FRM-1013N1",
+            "center_name": "Pakhanjore Krishi Upaj Samiti",
+            "crop": "Paddy",
+            "expected_qty": 50.0,
+            "procurement_date": _relative_date(-4),
+            "slot": "11:30 AM – 02:30 PM (Midday)",
+            "status": "Pending", 
+        },
+        {
             "token_code": "TKN-202601",
             "farmer_code": "FRM-1001A1",
             "center_name": "Dongargarh Procurement Center",
@@ -228,6 +252,19 @@ def get_mock_tokens():
 
 
 MOCK_WEIGHMENTS = [
+    {
+        "receipt_code": "RCP-884100",
+        "token_code": "TKN-202600",
+        "moisture": 12.5,
+        "foreign_matter": 0.8,
+        "gross_weight": 50.00,
+        "tare_weight": 12.00,
+        "net_weight": 38.00,
+        "rate": 3200.0,
+        "amount": 121600.0,
+        "payment_status": "Pending",
+        "payment_reference": None,
+    },
     {
         "receipt_code": "RCP-884101",
         "token_code": "TKN-202601",
