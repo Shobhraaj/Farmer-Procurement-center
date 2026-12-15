@@ -29,9 +29,9 @@ MOCK_CENTERS = [
         "available": True,
     },
     {
-            "center_name": "Pakhanjore Krishi Upaj Samiti",
-            "location": "Uttar-Bastar Kanker",
-            "available": True,
+        "center_name": "Pakhanjore Krishi Upaj Samiti",
+        "location": "Uttar-Bastar Kanker",
+        "available": True,
     },
 ]
 
@@ -65,11 +65,11 @@ MOCK_FARMERS = [
     },
     {
         "farmer_code": "FRM-1003C3",
-        "name": "Dhanraj Deshmukh",
+        "name": "Sant Singh",
         "aadhaar_ref": "AS-5531-4109",
         "phone": "9981304451",
         "village": "Rajnandgaon",
-        "acres": 6.0,
+        "acres": 7.0,
         "bank_ref": "HDFC-XXXX1904",
     },
     {

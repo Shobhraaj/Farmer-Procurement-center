@@ -227,7 +227,7 @@ async function loadData(showMessage = false) {
       badge.textContent =
         dashboard.db_backend === "mysql"
           ? "● MySQL Connected & IoT Synced"
-          : "● Mock SQLite DB Active (12 Farmers)";
+          : `● Mock SQLite DB Active (${dashboard.total_farmers} Farmers)`;
     }
 
     renderAll();
