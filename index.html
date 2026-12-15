@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AgriProcure | Smart Farmer Procurement Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -11,7 +14,11 @@
     <!-- Sidebar -->
     <aside class="sidebar">
       <div class="brand">
-        <!-- <span class="brand-icon">🌾</span> -->
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21V10M12 13C7 13 5 10 5 5c5 0 7 3 7 8zM12 11c0-4 2-7 7-7 0 5-2 7-7 7z" />
+          </svg>
+        </span>
         <div>
           <h2>AgriProcure</h2>
           <small>Smart Mandi &amp; DBT Portal</small>
@@ -19,16 +26,37 @@
       </div>
 
       <nav class="nav-menu">
-        <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
-        <button class="nav-btn" data-tab="farmers"> Farmer Onboarding</button>
-        <button class="nav-btn" data-tab="tokens"> Slot &amp; Token Booking</button>
-        <button class="nav-btn" data-tab="weighment"> Assaying &amp; Weighment</button>
-        <button class="nav-btn" data-tab="payments"> DBT Payout Ledger</button>
+        <button class="nav-btn active" data-tab="dashboard">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z" /></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-btn" data-tab="farmers">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6" /></svg>
+          <span>Farmer Onboarding</span>
+        </button>
+        <button class="nav-btn" data-tab="tokens">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v15H5zM8 3v4M16 3v4M5 10h14" /></svg>
+          <span>Slot &amp; Token Booking</span>
+        </button>
+        <button class="nav-btn" data-tab="weighment">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 7h14M5 7l-3 7h6zM19 7l-3 7h6zM8 20h8" /></svg>
+          <span>Assaying &amp; Weighment</span>
+        </button>
+        <button class="nav-btn" data-tab="payments">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v12H3zM3 10h18M7 15h4" /></svg>
+          <span>DBT Payout Ledger</span>
+        </button>
       </nav>
 
       <div class="sidebar-footer">
-        <p><strong>Season:</strong> Kharif 2026–27</p>
-        <p><strong>Center:</strong> Rajnandgaon Mandi #04</p>
+        <div class="sidebar-detail">
+          <span>Centre</span>
+          <strong>Rajnandgaon Mandi #04</strong>
+        </div>
+        <div class="sidebar-detail">
+          <span>Season</span>
+          <strong>Kharif 2026–27</strong>
+        </div>
         <button id="resetDemoBtn" class="btn-outline-sm">Reset Mock Database</button>
       </div>
     </aside>
@@ -68,16 +96,33 @@
           </div>
         </div>
 
-        <div class="grid-2 equal">
-          <div class="card">
-            <h3>Live MSP Reference Rates (2026–27)</h3>
+        <div class="dashboard-tables">
+          <div class="card dashboard-card dashboard-crop">
+            <h3>Procurement by crop</h3>
             <div class="table-wrap">
-              <table>
+              <table aria-label="Crop-wise procurement summary">
+                <thead>
+                  <tr>
+                    <th>Crop</th>
+                    <th>Lots</th>
+                    <th>Net Weight (Qtl)</th>
+                    <th>Payable Value (₹)</th>
+                  </tr>
+                </thead>
+                <tbody id="cropBreakdownBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card dashboard-card dashboard-msp">
+            <h3>MSP reference rates</h3>
+            <div class="table-wrap">
+              <table aria-label="MSP reference rates">
                 <thead>
                   <tr>
                     <th>Commodity</th>
-                    <th>MSP Rate (₹ / Qtl)</th>
-                    <th>Max Moisture</th>
+                    <th>MSP / Qtl</th>
+                    <th>Max moisture</th>
                     <th>Status</th>
                   </tr>
                 </thead>
@@ -107,23 +152,6 @@
                     <td><span class="badge success">Open</span></td>
                   </tr>
                 </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="card">
-            <h3>Crop-wise Procurement Summary</h3>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Crop</th>
-                    <th>Lots</th>
-                    <th>Net Weight (Qtl)</th>
-                    <th>Payable Value (₹)</th>
-                  </tr>
-                </thead>
-                <tbody id="cropBreakdownBody"></tbody>
               </table>
             </div>
           </div>
