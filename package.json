@@ -1,0 +1,21 @@
+{
+  "name": "farmer-procurement-center",
+  "version": "1.0.0",
+  "description": "AgriProcure is a small web application for managing agricultural procurement at mandi and procurement centers. It provides a browser-based dashboard backed by a Flask API and a relational database.",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sakshijhapunit-ops/Farmer-Procurement-center.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/sakshijhapunit-ops/Farmer-Procurement-center/issues"
+  },
+  "homepage": "https://github.com/sakshijhapunit-ops/Farmer-Procurement-center#readme"
+}
